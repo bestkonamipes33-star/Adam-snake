@@ -1,0 +1,9 @@
+{
+  "name": "آدم - ثعبان نوكيا",
+  "short_name": "آدم Snake",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141a14",
+  "theme_color": "#0f380f",
+  "orientation": "portrait"
+}

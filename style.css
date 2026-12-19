@@ -1,0 +1,148 @@
+* { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #141a14;
+  color: #162612;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  touch-action: manipulation;
+}
+
+/* شاشة الافتتاحية (بديل علامة يونيتي -> آدم) */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: opacity 0.45s ease;
+  cursor: pointer;
+}
+#splash.hide { opacity: 0; pointer-events: none; }
+.adam-cube {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  transform: rotate(45deg);
+  margin-bottom: 34px;
+  animation: pulse 1.3s ease-in-out infinite alternate;
+}
+.adam-cube span {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 3px;
+}
+.adam-cube .top { top: 0; left: 0; right: 0; height: 22px; }
+.adam-cube .bottom { bottom: 0; left: 0; right: 0; height: 22px; }
+.adam-cube .left { top: 0; bottom: 0; left: 0; width: 22px; }
+.adam-cube .right { top: 0; bottom: 0; right: 0; width: 22px; }
+.adam-cube .mid { top: 37px; left: 22px; right: 22px; height: 22px; background: #9bbc0f; }
+@keyframes pulse {
+  from { transform: rotate(45deg) scale(0.95); }
+  to   { transform: rotate(45deg) scale(1.06); }
+}
+#splash-name {
+  color: #fff;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+#splash-sub {
+  color: #9bbc0f;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* إطار نوكيا */
+#phone {
+  width: 100%;
+  max-width: 420px;
+  background: #2b3529;
+  border: 4px solid #485944;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+#top-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #9bbc0f;
+  color: #0f380f;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 10px;
+  border: 2px solid #306230;
+}
+#board-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #9bbc0f;
+  border: 4px solid #306230;
+  border-radius: 8px;
+  overflow: hidden;
+}
+canvas { width: 100%; height: 100%; display: block; }
+
+#game-over {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 56, 15, 0.88);
+  color: #9bbc0f;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+#restart-btn {
+  background: #9bbc0f;
+  color: #0f380f;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* الأسهم */
+#dpad {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  direction: ltr;
+}
+.arrow-btn {
+  height: 54px;
+  border: 2px solid #8bac0f;
+  border-radius: 12px;
+  background: #0f380f;
+  color: #9bbc0f;
+  font-size: 24px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow-btn:active {
+  background: #9bbc0f;
+  color: #0f380f;
+  transform: scale(0.96);
+}
+.empty { visibility: hidden; }
